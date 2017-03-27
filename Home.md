@@ -21,30 +21,30 @@ Domoticz does not support dynamic detection of network devices. This script will
 Bluetooth address can be registered in the bluetooth.dom file.
 
 # Setup 
-## Install arp-scan
+## Install arp-scan  
     sudo apt-get install arp-scan
 
 ## Prepare Domoticz
-- Create a hardware or type Dummy, register the IDX in nwd-config 
-    HardwareIDX=999 
-- Create a Hardware switch for NewDevicedFound and add the IDX in nwd-config 
-    NewDevicesFoundIDX=999
-- Create a Hardware switch for Running indicator, to see if the script is up. Set this indicator on 'Off-delay' 10 minutes
-    NWDScriptRunning=999
+Create a hardware or type Dummy, register the IDX in nwd-config  
+_HardwareIDX=999_  
+Create a Hardware switch for NewDevicedFound and add the IDX in nwd-config  
+_NewDevicesFoundIDX=999_  
+Create a Hardware switch for Running indicator, to see if the script is up. Set this indicator on 'Off-delay' 10 minutes  
+_NWDScriptRunning=999_  
 
-- Set other configuration items in nwd-config: 
-    DomoPIN='1234' 
-    RetryAttempts=1 # 3 = retry 4 times (5 minutes), 1 = retry 2 = 3 minutes 
+Set other configuration items in nwd-config:  
+_DomoPIN='1234'_  
+_RetryAttempts=1 # 3 = retry 4 times (5 minutes), 1 = retry 2 = 3 minutes_  
 
-Any updates to the configuration file will be automtically copied to the nwd-config.own, also for future changes, nwd will use your local settings stored in nwd-config.own
+Any updates to the configuration file will be automtically copied to the nwd-config.own, also for future changes, nwd will use your local settings stored in nwd-config.own  
 
-- make file executable
-    chmod 777 /home/pi/domoticz/networkdetectz/nwd-arpscan.sh
+make file executable  
+    chmod 777 /home/pi/domoticz/networkdetectz/nwd-arpscan.sh  
 
-- add nwd-arpscan to crontab:
-    crontab -e 
-    */1 * * * * /home/pi/domoticz/networkdetectz/nwd-arpscan.sh >> /dev/null 2>&1
+add nwd-arpscan to crontab:  
+    crontab -e   
+_*/1 * * * * /home/pi/domoticz/networkdetectz/nwd-arpscan.sh >> /dev/null 2>&1_  
 
-- Make sur your arp-scan will be updated with manufaturer information. Add to sudo crontab:
-    sudo crontab -e 
-    @weekly cd /usr/share/arp-scan/ && get-oui @weekly cd /usr/share/arp-scan/ && get-iab
+Make sur your arp-scan will be updated with manufaturer information. Add to sudo crontab:  
+    sudo crontab -e  
+_@weekly cd /usr/share/arp-scan/ && get-oui @weekly cd /usr/share/arp-scan/ && get-iab_  
