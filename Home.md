@@ -26,7 +26,7 @@ Bluetooth address can be registered in the bluetooth.dom file.
     sudo apt-get install arp-scan
 
 ## Prepare Domoticz
-Create a hardware or type Dummy, register the IDX in nwd-config  
+Create a hardware of type Dummy, register the IDX in nwd-config  
 
     nano nwd-config
 
